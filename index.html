@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FOUNDATIONS OF NURSING</title>
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Times New Roman', Times, serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    .box {
+      width: 80%;
+      max-width: 600px;
+      margin: auto;
+      background: #1c1c1c;
+      padding: 30px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 20px;
+      margin: 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      transition: all 0.3s;
+      color: #fff;
+      background-color: #444;
+    }
+
+    .correct { background-color: green !important; color: white !important; }
+    .wrong { background-color: red !important; color: white !important; }
+
+    #exam { display: block; }
+    .box p { font-size: 23px; }
+    #photos span { font-size: 50px; margin: 20px; cursor: pointer; }
+
+    /* Pink boxes for special sections */
+    #photos, #calendar, #where, #poem, #email {
+      background-color: #ffb6c1;
+      color: #000; 
+    }
+
+ #calendar, #where, #poem{
+      background-color:deeppink
+      color: fff;
+   
+    }
+
+    .pink-button {
+    background-color: #ff69b4; /* hot pink */
+    color: #fff;              /* white text */
+}
+
+
+    /* Poem styling */
+    #poem {
+      display: none;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 550px;
+      margin: 20px auto;
+      text-align: left;
+      font-size: 18px;
+      line-height: 1.6;
+      max-height: 70vh;
+      overflow-y: auto;
+      font-weight: normal; /* ensures poem text is unbold */
+    }
+
+    #poem p { margin-bottom: 1.2em; }
+    #poem h2 { font-weight: normal; margin-bottom: 20px; }
+
+    input[type="date"], input[type="text"] {
+      padding: 10px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+      width: 80%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- EXAM START -->
+<div class="box" id="exam">
+  <h1>FOUNDATIONS OF NURSING: BASIC KNOWLEDGE ASSESSMENT</h1>
+  <p>Please read carefully.</p>
+  <p>This exam is specifically made for BSN students.</p>
+  <hr><br>
+  <button onclick="nextFromExam()">PROCEED</button>
+</div>
+
+<!-- QUESTIONS -->
+<div class="box" id="q1">
+  <h2>Question 1</h2>
+  <p>Asepsis means cleanliness to prevent infection.</p>
+  <button onclick="check('Yes', this, 'q2')">YES</button>
+  <button onclick="check('No', this, 'q2')">NO</button>
+</div>
+
+<div class="box" id="q2">
+  <h2>Question 2</h2>
+  <p>Handwashing can prevent the spread of germs.</p>
+  <button onclick="check('Yes', this, 'q3')">YES</button>
+  <button onclick="check('No', this, 'q3')">NO</button>
+</div>
+
+<div class="box" id="q3">
+  <h2>Question 3</h2>
+  <p>First thing to check in patient is their neurological ability.</p>
+  <button onclick="check('Yes', this, 'q4')">YES</button>
+  <button onclick="check('No', this, 'q4')">NO</button>
+</div>
+
+<div class="box" id="q4">
+  <h2>Question 4</h2>
+  <p>Vital signs include blood pressure, pulse, and temperature.</p>
+  <button onclick="check('Yes', this, 'q5')">YES</button>
+  <button onclick="check('No', this, 'q5')">NO</button>
+</div>
+
+<div class="box" id="q5">
+  <h2>Question 5</h2>
+  <p>Gloves should be worn only when the patient asks for them.</p>
+  <button onclick="check('Yes', this, 'q6')">YES</button>
+  <button onclick="check('No', this, 'q6')">NO</button>
+</div>
+
+<div class="box" id="q6">
+  <h2>Question 6</h2>
+  <p>Proper body mechanics helps prevent injury to both nurses and patient.</p>
+  <button onclick="check('Yes', this, 'q7')">YES</button>
+  <button onclick="check('No', this, 'q7')">NO</button>
+</div>
+
+<div class="box" id="q7">
+  <h2>Question 7</h2>
+  <p>Medical asepsis is completely sterile like surgical asepsis.</p>
+  <button onclick="check('Yes', this, 'q8')">YES</button>
+  <button onclick="check('No', this, 'q8')">NO</button>
+</div>
+
+<div class="box" id="q8">
+  <h2>Question 8</h2>
+  <p>Comfort measures are actions to make the patient feel better.</p>
+  <button onclick="check('Yes', this, 'q9')">YES</button>
+  <button onclick="check('No', this, 'q9')">NO</button>
+</div>
+
+<div class="box" id="q9">
+  <h2>Question 9</h2>
+  <p>A nurse's role includes giving care, monitoring, and educating patients.</p>
+  <button onclick="check('Yes', this, 'final')">YES</button>
+  <button onclick="check('No', this, 'final')">NO</button>
+</div>
+
+<!-- FINAL QUESTION -->
+<div class="box" id="final">
+  <h2>Final Question</h2>
+  <p>Will you be my Valentine?</p>
+  <button onclick="check('Yes', this, 'result')">YES</button>
+  <button onclick="check('Yes', this, 'result')">YES</button> 
+  <audio id="valentineAudio" src="about.you.mp3"></audio>
+</div>
+
+<!-- RESULT -->
+<div class="box" id="result">
+  <h2>Aba dapat lang..</h2>
+  <button onclick="showPhotos()">PROCEED</button>
+</div>
+
+<!-- PHOTOS -->
+<div class="box" id="photos">
+  <p>😊 💐</p>
+  <span onclick="showCalendar()">📅</span>
+</div>
+
+<!-- CALENDAR -->
+<div class="box" id="calendar">
+  <h2>Pick a dateeee 💌</h2>
+  <input type="date" id="datePick" min="2026-02-01" max="2026-02-28">
+  <button class="pink-button" onclick="saveDate()">CONFIRM</button>
+</div>
+
+<!-- PLACE -->
+<div class="box" id="where">
+  <h2>Where? 💖</h2>
+  <input type="text" id="placeInput" placeholder="Type the place here...">
+  <button class="pink-button" onclick="savePlace()">CONFIRM</button>
+</div>
+
+<!-- POEM -->
+<div class="box" id="poem">
+  <p id="chosenDate"style="font-style: italic; font-weight: bold;"></p>
+  <p id="chosenPlace"style="font-style: italic; font-weight: bold;"></p>
+  <h2><b>The Anatomy of Us</b></h2>
+
+  <p>
+I stepped away from the only walls I knew,<br>
+Left behind a house that echoed like a cage.<br>
+In the chaos of departure, I found you,<br>
+A quiet shelter, an unwritten page.<br>
+You gathered the pieces of my weary soul,<br>
+The sharp remains of days I could not bear,<br>
+And without asking, you made me whole<br>
+By choosing to stay, by simply being there.
+  </p>
+
+  <p>
+We have felt the burn of wounded pride,<br>
+The sting of words released in angry flame,<br>
+Only to fall where the darkness hides,<br>
+Entwined in breath and pulse all the same.<br>
+We have tasted the ordinary, the slow,<br>
+The gentle stillness of a Sunday noon,<br>
+Yet even where nothing seems to grow,<br>
+I am home if I am beside you.
+  </p>
+
+  <p>
+We walk the paths of streets we love,<br>
+Yet truth whispers the place does not matter.<br>
+Every corner, every café we pass,<br>
+Becomes sacred because you are there.<br>
+The skyline fades, the colors grow thin,<br>
+The world turns quiet, soft and small.<br>
+Every place is mine when I am within<br>
+The warmth of your skin, my favorite wall.
+  </p>
+
+  <p>
+I know I am a riddle you cannot always read,<br>
+A rhythm that slips from your grasp at times,<br>
+Yet I see how patiently you proceed,<br>
+Trying to chart the storms of my mind.<br>
+It is frightening, this depth of care,<br>
+A tender weight, a holy ache.<br>
+To know when I falter or drift unaware,<br>
+Your heart is the ground I fall upon, awake or asleep.
+  </p>
+
+  <p>
+I love how you move, how you exist,<br>
+The gentle design of every line you wear.<br>
+In a world that carved me with scars I resist,<br>
+Your touch is the only truth that feels fair.<br>
+I am still breathing, still choosing to stay,<br>
+Because you gave my staying meaning.<br>
+I want to build the walls of our days,<br>
+The roof, the rooms, the quiet dreaming.
+  </p>
+
+  <p>
+I cannot promise a story untouched by time,<br>
+The future shifts, and nothing is sure.<br>
+But I promise to choose you when I am not fine,<br>
+To plant my life where your love endures.<br>
+I know I fall short, I know I am flawed,<br>
+Sometimes only a shadow of who I could be.<br>
+Still, giving everything feels right, feels honest,<br>
+If it is for you, who truly sees me.
+  </p>
+
+  <p>
+Let the past rest where it no longer calls,<br>
+May it never rise to repeat its pain.<br>
+It is you I want, through the rise and the fall,<br>
+A life imperfect, tender, and brave.<br>
+In every future my heart allows me to see,<br>
+Your hand is in mine, steady and true.<br>
+Mahal kita, deeper than I knew could be,<br>
+And I am ready to begin this life with you.
+  </p>
+
+  <p>(zero days muna)</p>
+
+  <button class="pink-button" onclick="showEmail()">PROCEED</button>
+</div>
+
+<!-- EMAIL -->
+<div class="box" id="email">
+  <h2>See you, Sweetheart. 💖</h2>
+</div>
+
+<script>
+let pickedDate = "";
+let pickedPlace = "";
+const correctAnswers = {
+  q1:"Yes", q2:"Yes", q3:"No", q4:"No", q5:"No",
+  q6:"Yes", q7:"No", q8:"Yes", q9:"Yes", final:"Yes"
+};
+
+function nextFromExam(){
+  document.getElementById('exam').style.display='none';
+  document.getElementById('q1').style.display='block';
+}
+
+function check(answer, btn, next){
+  const box = btn.parentElement;
+  const correct = correctAnswers[box.id];
+  
+  box.querySelectorAll('button').forEach(b=>b.disabled=true);
+  btn.classList.add(answer===correct?'correct':'wrong');
+
+  if(next === 'final') {
+      const music = document.getElementById('valentineAudio');
+      if(music) {
+          music.play().catch(e => console.log("Audio blocked. Ensure click interaction happened!"));
+      }
+  }
+
+  setTimeout(()=>{
+    box.style.display='none';
+    document.getElementById(next).style.display='block';
+  }, 1200);
+}
+
+function showPhotos(){
+  document.getElementById('result').style.display='none';
+  document.getElementById('photos').style.display='block';
+}
+
+function showCalendar(){
+  document.getElementById('photos').style.display='none';
+  document.getElementById('calendar').style.display='block';
+}
+
+function saveDate(){
+  const d = document.getElementById('datePick').value;
+  if(!d){ alert("ISA! PUMILI ABA"); return; }
+  pickedDate = new Date(d).toDateString();
+  document.getElementById('calendar').style.display='none';
+  document.getElementById('where').style.display='block';
+}
+
+function savePlace(){
+  const place = document.getElementById('placeInput').value.trim();
+  if(!place){ alert("gEh wag na."); return; }
+  pickedPlace = place;
+  document.getElementById('where').style.display='none';
+  document.getElementById('chosenDate').textContent = "So it’s a date — " + pickedDate;
+  document.getElementById('chosenPlace').textContent = "Where? " + pickedPlace;
+  document.getElementById('poem').style.display='block';
+}
+
+function showEmail(){
+  document.getElementById('poem').style.display='none';
+  document.getElementById('email').style.display='block';
+}
+</script>
+
+</body>
+</html>
